@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Triangle } from "@/components/ui/Arrow";
 
 /**
  * Solid color block that stands in for a photo / video / model until the real
@@ -47,7 +48,7 @@ export function VideoMedia({ src, poster, color }) {
           aria-hidden
           className="absolute top-1/2 left-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-light"
         >
-          ▶
+          <Triangle className="size-11! translate-x-[2px]" />
         </span>
       </Placeholder>
     );

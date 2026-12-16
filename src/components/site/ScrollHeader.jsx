@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { scrollToSection } from "@/components/canvas";
+import { Arrow } from "@/components/ui/Arrow";
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -114,7 +115,7 @@ export function ScrollHeader({ items = [] }) {
               rel="noopener noreferrer"
               className="font-inter text-[15px] font-medium tracking-[0.06em] uppercase"
             >
-              {link.label} ↗
+              {link.label} <Arrow direction="up-right" />
             </a>
           ))}
         </div>

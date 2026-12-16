@@ -63,6 +63,8 @@ const RAW_PROJECTS = [
     categories: ["branding", "design", "frontend"],
     color: "#9b6fd0",
     // Invented content, only to see the template with a real-looking page.
+    // `mock` shows a "template mockup" notice (remove it with the real project).
+    mock: true,
     year: "2025",
     role: "Brand identity, UI design & front end",
     client: "Kilo Studio",

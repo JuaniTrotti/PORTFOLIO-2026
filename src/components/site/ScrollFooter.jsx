@@ -4,6 +4,7 @@ import Image from "next/image";
 import { scrollToSection } from "@/components/canvas";
 import { SectionRevealContext } from "@/components/canvas/layout-context";
 import { DrawLine, MaskedText, RiseIn } from "@/components/home/reveal";
+import { Arrow } from "@/components/ui/Arrow";
 
 // Social links. TODO: replace with the real URLs (same as the header menu).
 const LINKS = [
@@ -36,7 +37,7 @@ export function ScrollFooter({ items = [] }) {
           onClick={() => scrollToSection("home")}
           className="font-mono text-[12px] uppercase tracking-[0.04em] active:text-accent"
         >
-          Back to top ↑
+          Back to top <Arrow direction="up" />
         </button>
       </RiseIn>
 
@@ -64,7 +65,7 @@ export function ScrollFooter({ items = [] }) {
             rel="noopener noreferrer"
             className="font-inter text-[15px] font-medium tracking-[0.06em] uppercase"
           >
-            {link.label} ↗
+            {link.label} <Arrow direction="up-right" />
           </a>
         ))}
       </RiseIn>

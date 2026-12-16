@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   const project = getProject(slug);
   if (!project) return {};
   return {
-    title: `${project.title} — Portfolio`,
+    title: project.title,
     description: project.intro.paragraphs[0],
   };
 }

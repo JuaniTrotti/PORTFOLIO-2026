@@ -28,6 +28,12 @@ export const SectionRevealContext = createContext(undefined);
  */
 export const FrameScrollContext = createContext(false);
 
+/**
+ * Scroll layout: `false` while the loading screen is on, so the entrance
+ * animations wait for it to end. Always `true` in the canvas.
+ */
+export const IntroGateContext = createContext(true);
+
 // Matches Tailwind's `md` breakpoint: below it the scroll layout is used, so
 // the `md:` / `max-md:` classes of the frames line up with the layout.
 export const SCROLL_QUERY = "(max-width: 767px)";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useCanvas } from "@/components/canvas";
+import { useOptionalCanvas } from "@/components/canvas/canvas-context";
 
 const CELL = 60; // grid cell size (css px)
 const LOAD_MS = 2000; // simulated loading time (cells get painted)
@@ -48,10 +48,14 @@ const RESPECT_REDUCED_MOTION = false;
  *     right to left, revealing the page.
  *  3. Once there are no columns left, the camera zooms in to the home frame.
  *
- * Must be rendered inside a `<CanvasProvider>`, after the `<Canvas>`.
+ * In the canvas layout it must be rendered inside a `<CanvasProvider>`, after
+ * the `<Canvas>`. In the scroll layout (mobile) there is no camera: it just
+ * ends (no zoom) and calls `onDone`, which unlocks the page animations.
+ *
+ * @param onDone  Called once the loader is over. Must be a stable function.
  */
-export function Loader() {
-  const { frames } = useCanvas();
+export function Loader({ onDone }) {
+  const frames = useOptionalCanvas()?.frames;
   const canvasRef = useRef(null);
   const [drawn, setDrawn] = useState(false);
   const [done, setDone] = useState(false);
@@ -61,8 +65,9 @@ export function Loader() {
       RESPECT_REDUCED_MOTION &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      frames.setIntroDone(true);
+      frames?.setIntroDone(true);
       setDone(true);
+      onDone?.();
       return;
     }
 
@@ -93,7 +98,7 @@ export function Loader() {
     setDrawn(true);
 
     // Camera starts zoomed out, hidden behind the loader.
-    const intro = frames.getIntro();
+    const intro = frames?.getIntro();
     intro?.prepare(ZOOM_FROM);
 
     let cancelled = false;
@@ -152,6 +157,7 @@ export function Loader() {
         // No columns left: only now the camera falls into the page.
         intro?.play(ZOOM_MS);
         setDone(true);
+        onDone?.();
       }
     };
 
@@ -174,7 +180,7 @@ export function Loader() {
       cancelled = true;
       cancelAnimationFrame(raf);
     };
-  }, [frames]);
+  }, [frames, onDone]);
 
   if (done) return null;
 

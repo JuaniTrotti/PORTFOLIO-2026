@@ -165,6 +165,11 @@ function ProjectRow({ project, number, index, onHover }) {
         <MaskedText delay={0.5 + Math.min(index, 8) * 0.08}>{number}</MaskedText>
         <MaskedText className="flex-1 text-left" delay={0.5 + Math.min(index, 8) * 0.08}>
           {project.title}
+          {project.mock && (
+            <span className="ml-3 align-middle font-mono text-[11px] font-normal uppercase tracking-[0.04em] text-accent/70 md:text-[clamp(10px,0.75vw,13px)]">
+              (Template mockup)
+            </span>
+          )}
         </MaskedText>
         <MaskedText className="max-md:basis-full" delay={0.5 + Math.min(index, 8) * 0.08}>
           <span className="block text-[min(20px,2vh)] font-medium tracking-[-0.03em] whitespace-nowrap max-md:text-[14px] max-md:whitespace-normal">

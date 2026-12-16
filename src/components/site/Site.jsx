@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   Canvas,
   CanvasHeader,
@@ -12,6 +12,7 @@ import {
   useIntroDone,
   useIsScrollLayout,
 } from "@/components/canvas";
+import { IntroGateContext } from "@/components/canvas/layout-context";
 import { Loader } from "@/components/loader/Loader";
 import { HomeFrame } from "@/components/home/HomeFrame";
 // "What I do" section is hidden until it is finished.
@@ -127,6 +128,10 @@ function CanvasSite() {
 }
 
 function ScrollSite() {
+  // Entrance animations wait for the loading screen.
+  const [introDone, setIntroDone] = useState(false);
+  const finishIntro = useCallback(() => setIntroDone(true), []);
+
   // Arriving with a hash (`/#works`): jump to that section.
   useEffect(() => {
     const target = window.location.hash.slice(1);
@@ -135,15 +140,18 @@ function ScrollSite() {
 
   return (
     <LayoutContext.Provider value="scroll">
-      <ScrollHeader items={SCROLL_ITEMS} />
-      {/* The page scrolls inside this layer: the body itself is locked for the canvas. */}
-      <main className="fixed inset-0 overflow-x-hidden overflow-y-auto overscroll-contain bg-light">
-        <HomeFrame />
-        <AboutFrame />
-        <WorksFrame />
-        <ContactFrame />
-        <ScrollFooter items={SCROLL_ITEMS} />
-      </main>
+      <IntroGateContext.Provider value={introDone}>
+        <ScrollHeader items={SCROLL_ITEMS} />
+        {/* The page scrolls inside this layer: the body itself is locked for the canvas. */}
+        <main className="fixed inset-0 overflow-x-hidden overflow-y-auto overscroll-contain bg-light">
+          <HomeFrame />
+          <AboutFrame />
+          <WorksFrame />
+          <ContactFrame />
+          <ScrollFooter items={SCROLL_ITEMS} />
+        </main>
+        <Loader onDone={finishIntro} />
+      </IntroGateContext.Provider>
     </LayoutContext.Provider>
   );
 }

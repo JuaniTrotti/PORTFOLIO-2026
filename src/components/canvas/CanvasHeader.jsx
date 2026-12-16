@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { UI_MARGIN, UI_TOP } from "./constants";
 import { useFrames, useGoToFrame, useIntroDone, useSnappedFrame } from "./frame-context";
+import { Arrow } from "@/components/ui/Arrow";
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -372,7 +373,7 @@ export function CanvasHeader({ items = [], homeFrame = "home" }) {
                   data-cursor="ripple"
                   className="font-inter text-[15px] font-medium tracking-[0.06em] uppercase transition-colors duration-300 hover:text-accent"
                 >
-                  {link.label} ↗
+                  {link.label} <Arrow direction="up-right" />
                 </a>
               ))}
             </div>

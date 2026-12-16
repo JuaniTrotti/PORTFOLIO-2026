@@ -14,6 +14,7 @@ import {
 } from "@/components/home/reveal";
 import { CATEGORY_LABEL } from "@/data/projects";
 import { ModelMedia, Photo, VideoMedia } from "./ProjectMedia";
+import { Arrow } from "@/components/ui/Arrow";
 
 // Same side margin as the frames of the site (reference width 1920px).
 const MARGIN = "calc(max(0px, (100vw - 1920px) / 2) + min(4.1667vw, 80px))";
@@ -79,8 +80,16 @@ export function ProjectContent({ project, next }) {
           frame="works"
           className="mb-[3vh] block font-mono text-[12px] uppercase tracking-[0.04em] transition-colors duration-300 hover:text-accent"
         >
-          <MaskedText>← Back to works</MaskedText>
+          <MaskedText><Arrow direction="left" /> Back to works</MaskedText>
         </NavLink>
+      )}
+      {project.mock && (
+        <RiseIn className="mb-[2vh]">
+          <p className={`${CAPTION} max-w-[60ch] text-accent!`}>
+            (Mockup) Placeholder project, only to preview the project template.
+            Real projects are coming soon.
+          </p>
+        </RiseIn>
       )}
       {/* Header: title + meta. */}
       <h1 className={TITLE}>
@@ -183,7 +192,7 @@ export function ProjectContent({ project, next }) {
             <MaskedText delay={0.1}>Next project</MaskedText>
           </span>
           <span className="text-[min(10vw,72px)] md:text-[min(5vw,96px)]">
-            <MaskedText delay={0.15}>{next.title} →</MaskedText>
+            <MaskedText delay={0.15}>{next.title} <Arrow /></MaskedText>
           </span>
         </NavLink>
       )}
@@ -244,7 +253,7 @@ function ProjectHeader() {
         data-cursor="ripple"
         className="font-mono text-[12px] uppercase tracking-[0.04em] transition-colors duration-300 hover:text-accent"
       >
-        ← Back to works
+        <Arrow direction="left" /> Back to works
       </Link>
     </header>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Triangle } from "@/components/ui/Arrow";
 
 // Space kept free at the top (mobile header) when deciding to open upwards.
 const HEADER_ROOM = 72;
@@ -159,7 +160,7 @@ export function ServiceSelect({
             open ? "rotate-180" : ""
           }`}
         >
-          ▼
+          <Triangle direction="down" />
         </span>
       </button>
 

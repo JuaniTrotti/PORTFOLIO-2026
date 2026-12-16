@@ -6,6 +6,7 @@ import { CanvasFrame } from "@/components/canvas";
 import { ClipReveal, MaskedText, RiseIn } from "@/components/home/reveal";
 import { sendContact } from "@/lib/contact";
 import { ServiceSelect } from "./ServiceSelect";
+import { Arrow } from "@/components/ui/Arrow";
 
 const SERVICES = [
   "Web development",
@@ -232,7 +233,7 @@ export function ContactFrame({ x = 3200, y = 2000 }) {
                   className="mt-auto flex w-full items-center justify-center gap-3 bg-accent py-[2.2vh] font-inter font-semibold uppercase tracking-[-0.02em] text-light transition-colors duration-300 hover:bg-primary disabled:cursor-not-allowed disabled:bg-primary/15 disabled:text-primary/40 text-[min(4vw,2.4vh)] md:text-[clamp(15px,min(1.3vw,2.4vh),24px)]"
                 >
                   {status === "sending" ? "Sending…" : "Send"}
-                  <span aria-hidden>→</span>
+                  <Arrow />
                 </button>
                 {status === "error" && (
                   <p role="alert" className="font-mono text-[11px] uppercase text-danger md:text-[clamp(10px,0.75vw,13px)]">

@@ -17,15 +17,38 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_NAME = "Portfolio Juan Ignacio Trotti";
+const DESCRIPTION =
+  "Portfolio of Juan Ignacio Trotti, Full Stack Developer and UX/UI Designer based in Buenos Aires.";
+
+// Absolute base for the share images. Set NEXT_PUBLIC_SITE_URL to the final
+// domain; on Vercel the production domain is picked up automatically.
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata = {
-  title: "Portfolio",
-  description: "Portfolio — canvas 2D infinite",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s — ${SITE_NAME}` },
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: "Juan Ignacio Trotti" }],
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="es"
+      lang="en"
       className={`${inter.variable} ${arimo.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="h-full overflow-hidden">

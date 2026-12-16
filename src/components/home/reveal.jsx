@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { useFrameRevealed } from "@/components/canvas";
 import {
   FrameScrollContext,
+  IntroGateContext,
   SectionRevealContext,
 } from "@/components/canvas/layout-context";
 
@@ -42,13 +43,14 @@ function useReveal(delay) {
   const scrollLayout = useContext(SectionRevealContext) !== undefined;
   const frameScroll = useContext(FrameScrollContext);
   const frameRevealed = useFrameRevealed();
+  const introDone = useContext(IntroGateContext);
   const [seen, setSeen] = useState(false);
 
   useEffect(() => {
     // Scroll layout: watch from the start. Scrolling frame (canvas): only once
     // the camera has settled on it, so the zoomed-out trip does not count as
     // "everything is in view".
-    if (!scrollLayout && !(frameScroll && frameRevealed)) return;
+    if (!(scrollLayout && introDone) && !(frameScroll && frameRevealed)) return;
     const element = ref.current;
     if (!element) return;
     const observer = new IntersectionObserver(
@@ -62,7 +64,7 @@ function useReveal(delay) {
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, [scrollLayout, frameScroll, frameRevealed]);
+  }, [scrollLayout, frameScroll, frameRevealed, introDone]);
 
   if (frameScroll) {
     return [
