@@ -1,6 +1,7 @@
 import { Arimo, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import Cursor from "@/components/cursor";
+import { asset } from "@/lib/asset";
 
 const inter = Inter({
   variable: "--next-font-inter",
@@ -21,13 +22,13 @@ const SITE_NAME = "Portfolio Juan Ignacio Trotti";
 const DESCRIPTION =
   "Portfolio of Juan Ignacio Trotti, Full Stack Developer and UX/UI Designer based in Buenos Aires.";
 
-// Absolute base for the share images. Set NEXT_PUBLIC_SITE_URL to the final
-// domain; on Vercel the production domain is picked up automatically.
+// Absolute base for the share images, including the `basePath`. Override it with
+// NEXT_PUBLIC_SITE_URL; on Vercel the production domain is picked up automatically.
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+    : "https://jtrotti.com/portfolio");
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,6 +36,10 @@ export const metadata = {
   description: DESCRIPTION,
   applicationName: SITE_NAME,
   authors: [{ name: "Juan Ignacio Trotti" }],
+  icons: {
+    icon: { url: asset("/icons/favicon"), type: "image/png", sizes: "64x64" },
+    apple: { url: asset("/icons/apple"), type: "image/png", sizes: "180x180" },
+  },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
