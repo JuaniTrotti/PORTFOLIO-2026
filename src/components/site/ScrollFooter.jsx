@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { scrollToSection } from "@/components/canvas";
 import { SectionRevealContext } from "@/components/canvas/layout-context";
@@ -26,7 +27,7 @@ export function ScrollFooter({ items = [] }) {
     <footer className="bg-primary px-[min(4.1667vw,80px)] pt-12 pb-8 text-light">
       <RiseIn className="flex items-start justify-between">
         <Image
-          src="/logos/LOGO-AZUL.svg"
+          src={asset("/logos/LOGO-AZUL.svg")}
           alt="JT"
           width={680}
           height={340}

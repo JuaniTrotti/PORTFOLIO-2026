@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { Triangle } from "@/components/ui/Arrow";
 
@@ -28,7 +29,7 @@ export function Photo({ src, alt, color, label, shade, sizes, priority = false }
   if (!src) return <Placeholder color={color} label={label ?? alt} shade={shade} />;
   return (
     <Image
-      src={src}
+      src={asset(src)}
       alt={alt}
       fill
       sizes={sizes}
@@ -55,8 +56,8 @@ export function VideoMedia({ src, poster, color }) {
   }
   return (
     <video
-      src={src}
-      poster={poster}
+      src={asset(src)}
+      poster={asset(poster)}
       controls
       playsInline
       preload="metadata"

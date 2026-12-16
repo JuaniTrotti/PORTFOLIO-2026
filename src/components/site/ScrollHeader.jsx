@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { scrollToSection } from "@/components/canvas";
@@ -50,7 +51,7 @@ export function ScrollHeader({ items = [] }) {
           className="flex items-center"
         >
           <Image
-            src="/logos/LOGO-AZUL.svg"
+            src={asset("/logos/LOGO-AZUL.svg")}
             alt="JT"
             width={680}
             height={340}

@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { CanvasFrame } from "@/components/canvas";
 import { MenuRow } from "./MenuRow";
@@ -37,7 +38,7 @@ export function HomeFrame() {
           {/* Photo: from the left edge of column 4. */}
           <ClipReveal className="relative col-span-4 col-start-4 aspect-[632/617] overflow-hidden">
             <Image
-              src="/recursos/RETRATO_BN.jpg"
+              src={asset("/recursos/RETRATO_BN.jpg")}
               alt="Retrato de Juan Ignacio Trotti"
               fill
               priority

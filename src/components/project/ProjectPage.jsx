@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import { useContext } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -240,7 +241,7 @@ function ProjectHeader() {
         className="flex items-center"
       >
         <Image
-          src="/logos/LOGO-AZUL.svg"
+          src={asset("/logos/LOGO-AZUL.svg")}
           alt="JT"
           width={680}
           height={340}

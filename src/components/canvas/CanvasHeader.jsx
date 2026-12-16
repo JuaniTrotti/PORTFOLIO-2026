@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { UI_MARGIN, UI_TOP } from "./constants";
@@ -179,7 +180,7 @@ export function CanvasHeader({ items = [], homeFrame = "home" }) {
 
   const renderLogo = (width, height) => (
     <Image
-      src="/logos/LOGO-AZUL.svg"
+      src={asset("/logos/LOGO-AZUL.svg")}
       alt="JT"
       width={680}
       height={340}

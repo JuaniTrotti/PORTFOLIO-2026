@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { CanvasFrame } from "@/components/canvas";
@@ -127,7 +128,7 @@ export function ContactFrame({ x = 3200, y = 2000 }) {
             edges. On mobile it is a block between the subtitle and the form. */}
         <ClipReveal className="pointer-events-none absolute inset-y-0 right-0 w-[37.5%] overflow-hidden max-md:static max-md:order-3 max-md:mt-8 max-md:aspect-[4/5] max-md:w-full">
           <Image
-            src="/recursos/CONTACTME.jpg"
+            src={asset("/recursos/CONTACTME.jpg")}
             alt="Juan Ignacio Trotti mirando su celular, esperando tu mensaje"
             fill
             sizes="(max-width: 767px) 100vw, (min-width: 1920px) 720px, 38vw"
