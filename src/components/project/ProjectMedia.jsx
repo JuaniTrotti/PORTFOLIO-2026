@@ -3,6 +3,7 @@
 import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { Triangle } from "@/components/ui/Arrow";
+import { ModelViewer } from "./ModelViewer";
 
 /**
  * Solid color block that stands in for a photo / video / model until the real
@@ -67,15 +68,21 @@ export function VideoMedia({ src, poster, color }) {
 }
 
 /**
- * 3D model block. `src` is a .glb in /public.
- *
- * TODO: the viewer is not wired yet (it needs a library such as
- * `@google/model-viewer` or three.js). Until then it shows the placeholder, so
- * the page layout is already final.
+ * 3D model block. `src` is a .glb in /public; without it a solid color block.
  */
 export function ModelMedia({ src, color }) {
+  if (src) {
+    return (
+      <div
+        className="absolute inset-0"
+        style={{ backgroundColor: `color-mix(in srgb, ${color} 40%, white)` }}
+      >
+        <ModelViewer src={asset(src)} />
+      </div>
+    );
+  }
   return (
-    <Placeholder color={color} label={src ? `3D model · ${src}` : "3D model"} shade={55}>
+    <Placeholder color={color} label="3D model" shade={55}>
       <span
         aria-hidden
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-inter text-[min(14vw,120px)] leading-none font-semibold tracking-[-0.05em] text-primary/15"

@@ -5,7 +5,8 @@
  * MOCK CONTENT for now. A project only needs `id`, `slug`, `title`,
  * `categories` and `color`; everything else falls back to `DEFAULT_DETAIL`.
  * To use real material set `src` on the images, video and 3D model (files in
- * /public) and override the texts.
+ * /public) and override the texts. `gallery: null` / `intro: null` hide those
+ * sections.
  */
 
 export const CATEGORIES = [
@@ -53,6 +54,25 @@ const DEFAULT_DETAIL = {
 };
 
 const RAW_PROJECTS = [
+  {
+    id: "p13",
+    slug: "handwired-keyboard",
+    title: "Handwired Keyboard",
+    categories: ["3d", "printing", "electronics"],
+    color: "#a8c4e8",
+    role: "3D design & hand wiring",
+    description: "A 36-key handwired keyboard with 3D printed layers, shown as an interactive 3D model.",
+    // Only the renders and the 3D model for now: no text blocks.
+    gallery: {
+      // Landscape renders: on mobile they are not cropped to portrait.
+      landscape: true,
+      main: { src: "/projects/handwired-keyboard/teclado.jpg", alt: "The handwired keyboard with its keycaps, seen from the front" },
+      top: { src: "/projects/handwired-keyboard/teclado-planta.jpg", alt: "The keyboard seen from above" },
+      bottom: { src: "/projects/handwired-keyboard/cableado.jpg", alt: "Underside of the keyboard: copper row wires and diodes" },
+    },
+    intro: null,
+    blocks: [{ type: "model", src: "/models/teclado.glb", caption: "3D model. Drag to rotate." }],
+  },
   { draft: true, id: "p01", slug: "aurora-coffee", title: "Aurora Coffee", categories: ["branding", "design"], color: "#ffd100" },
   { draft: true, id: "p02", slug: "nimbus-dashboard", title: "Nimbus Dashboard", categories: ["frontend", "backend", "design"], color: "#9a9a2a" },
   { draft: true, id: "p03", slug: "orbit-lamp", title: "Orbit Lamp", categories: ["3d", "printing", "electronics"], color: "#ff4a0a" },

@@ -42,6 +42,8 @@ const CAPTION =
  *   blocks      content blocks in order: 3D model, video, photo...
  *   next        link to the next project
  *
+ * `gallery` and `intro` are left out when the project sets them to `null`.
+ *
  * The route is a normal scrolling page. Inside the canvas the frame scrolls on
  * its own. The entrance animations are triggered as each piece scrolls into
  * view.
@@ -68,6 +70,9 @@ export function ProjectPage({ project, next }) {
 export function ProjectContent({ project, next }) {
   const { title, color, gallery, intro, blocks } = project;
   const inFrame = useContext(FrameContext) !== null;
+  // Mobile: the two small photos go side by side (portrait), or full width when
+  // the gallery is made of landscape images.
+  const smallShape = gallery?.landscape ? "col-span-2 aspect-[3/2]" : "aspect-[4/5]";
 
   return (
     <main
@@ -114,6 +119,7 @@ export function ProjectContent({ project, next }) {
       </dl>
 
       {/* Gallery: big photo + two small ones stacked on its right. */}
+      {gallery && (
       <section
         aria-label="Gallery"
         className="mt-[6vh] grid grid-cols-2 gap-5 md:grid-cols-8"
@@ -133,8 +139,8 @@ export function ProjectContent({ project, next }) {
           label="Photo 02"
           shade={35}
           delay={0.1}
-          sizes="(min-width: 768px) 37vw, 50vw"
-          className="aspect-[4/5] md:col-span-3 md:aspect-auto"
+          sizes="(min-width: 768px) 37vw, 100vw"
+          className={`${smallShape} md:col-span-3 md:aspect-auto`}
         />
         <GalleryPhoto
           photo={gallery.bottom}
@@ -142,12 +148,14 @@ export function ProjectContent({ project, next }) {
           label="Photo 03"
           shade={60}
           delay={0.2}
-          sizes="(min-width: 768px) 37vw, 50vw"
-          className="aspect-[4/5] md:col-span-3 md:aspect-auto"
+          sizes="(min-width: 768px) 37vw, 100vw"
+          className={`${smallShape} md:col-span-3 md:aspect-auto`}
         />
       </section>
+      )}
 
       {/* Intro: photo headline (columns 1-4) + text blocks (columns 5-8). */}
+      {intro && (
       <section className="mt-[10vh] grid grid-cols-1 items-start gap-x-5 gap-y-[3vh] md:grid-cols-8">
         <h2 className={`${HEADLINE} md:col-span-4`}>
           <MaskedText>{intro.headline[0]}</MaskedText>
@@ -165,6 +173,7 @@ export function ProjectContent({ project, next }) {
           ))}
         </div>
       </section>
+      )}
 
       {/* Content blocks: 3D model, video, extra photo... */}
       <div className="mt-[10vh] flex flex-col gap-[8vh]">

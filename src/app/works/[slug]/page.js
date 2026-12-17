@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
   if (!project) return {};
   return {
     title: project.title,
-    description: project.intro.paragraphs[0],
+    description: project.description ?? project.intro?.paragraphs[0],
   };
 }
 
