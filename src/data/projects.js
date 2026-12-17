@@ -60,9 +60,8 @@ const RAW_PROJECTS = [
     title: "Handwired Keyboard",
     categories: ["3d", "printing", "electronics"],
     color: "#a8c4e8",
-    role: "3D design & hand wiring",
-    description: "A 36-key handwired keyboard with 3D printed layers, shown as an interactive 3D model.",
-    // Only the renders and the 3D model for now: no text blocks.
+    role: "3D design, hand wiring & firmware",
+    description: "A compact 36-key Alice keyboard prototype: 3D printed, wired and soldered by hand, running QMK on a Raspberry Pi Pico.",
     gallery: {
       // Landscape renders: on mobile they are not cropped to portrait.
       landscape: true,
@@ -70,7 +69,15 @@ const RAW_PROJECTS = [
       top: { src: "/projects/handwired-keyboard/teclado-planta.jpg", alt: "The keyboard seen from above" },
       bottom: { src: "/projects/handwired-keyboard/cableado.jpg", alt: "Underside of the keyboard: copper row wires and diodes" },
     },
-    intro: null,
+    intro: {
+      headline: ["A small keyboard,", "built by hand."],
+      paragraphs: [
+        "The goal was a compact keyboard with an Alice layout, which angles each half to give the hands and wrists a more natural position. With only 36 keys it takes up very little space, and the rest of the characters and functions live on layers, within reach without moving the hands around.",
+        "It is handwired: instead of a custom PCB, every switch has its diode and is connected with wire, soldered one joint at a time into a 3D printed body. A Raspberry Pi Pico reads the matrix, and the firmware, keymap and layers are programmed with QMK.",
+        "Each layer of the body was designed in Fusion 360, with the tolerances needed for 3D printing, so that the parts and switches fit together. The renders on this page were made in Blender.",
+        "This is a prototype, made to practise and to understand how a keyboard works from the inside, from the layout and the printed parts to the wiring and the code. It is a first step to learn on before building the next one.",
+      ],
+    },
     blocks: [{ type: "model", src: "/models/teclado.glb", caption: "3D model. Drag to rotate." }],
   },
   { draft: true, id: "p01", slug: "aurora-coffee", title: "Aurora Coffee", categories: ["branding", "design"], color: "#ffd100" },
