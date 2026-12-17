@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { CanvasFrame, useFrameRevealed, useGoToFrame, useLayout } from "@/components/canvas";
 import { DrawLine, MaskedText } from "@/components/home/reveal";
+import { Photo } from "@/components/project/ProjectMedia";
 import { CATEGORIES, CATEGORY_LABEL, PROJECTS } from "@/data/projects";
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -233,7 +234,16 @@ function HoverPreview({ project }) {
             exit={{ opacity: 0, scale: 0.8 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            Photo · {project.title}
+            {/* Main photo of the project; without one, the color block. */}
+            {project.gallery?.main.src ? (
+              <Photo
+                src={project.gallery.main.src}
+                alt=""
+                sizes="(min-width: 1846px) 480px, 26vw"
+              />
+            ) : (
+              `Photo · ${project.title}`
+            )}
           </motion.div>
         )}
       </AnimatePresence>
